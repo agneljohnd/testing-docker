@@ -1,3 +1,4 @@
+import cgi  # old built-in library, removed in Python 3.13
 from flask import Flask, request, jsonify
 import sys
 
@@ -22,13 +23,12 @@ def home():
 def check():
     board = request.json["board"]
     result = find_winner(board)
-    match result:
-        case "X" | "O":
-            message = f"{result} wins! 🎉"
-        case "draw":
-            message = "It's a draw!"
-        case _:
-            message = None
+    if result in ("X", "O"):
+        message = f"{result} wins! 🎉"
+    elif result == "draw":
+        message = "It's a draw!"
+    else:
+        message = None
     return jsonify({"done": result is not None, "message": message})
 
 PAGE = """
